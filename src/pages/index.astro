@@ -1,0 +1,216 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const galleries = [
+  { name: 'Iceland', slug: 'iceland', description: 'Fire and ice at the edge of the world', count: 24 },
+  { name: 'Japan', slug: 'japan', description: 'Ancient traditions meet neon futures', count: 31 },
+  { name: 'Morocco', slug: 'morocco', description: 'Colors of the Sahara and medinas', count: 18 },
+  { name: 'Patagonia', slug: 'patagonia', description: 'Where mountains touch the sky', count: 22 },
+];
+
+const blogPosts = [
+  {
+    title: 'Chasing the Northern Lights in Iceland',
+    slug: 'chasing-northern-lights-iceland',
+    excerpt: 'Three weeks spent in the Icelandic highlands, waiting for the aurora to paint the sky.',
+    date: 'February 28, 2026',
+    readTime: '8 min read',
+    category: 'Adventure',
+  },
+  {
+    title: 'The Hidden Temples of Kyoto',
+    slug: 'hidden-temples-kyoto',
+    excerpt: 'Beyond the tourist trails, discovering sacred spaces untouched by time.',
+    date: 'January 15, 2026',
+    readTime: '6 min read',
+    category: 'Culture',
+  },
+  {
+    title: 'Sunrise Over the Atlas Mountains',
+    slug: 'sunrise-atlas-mountains',
+    excerpt: 'A 4AM trek through darkness, rewarded by the most breathtaking dawn.',
+    date: 'December 3, 2025',
+    readTime: '5 min read',
+    category: 'Landscape',
+  },
+];
+
+const stats = [
+  { number: '47', label: 'Countries' },
+  { number: '200K+', label: 'Photos Taken' },
+  { number: '12', label: 'Years Exploring' },
+  { number: '8', label: 'Exhibitions' },
+];
+---
+
+<Layout title="Wanderlens — Travel Photography">
+  <!-- Hero Section -->
+  <section class="relative h-screen flex items-center justify-center overflow-hidden">
+    <!-- Hero background with parallax -->
+    <div class="absolute inset-0 bg-gradient-to-b from-stone-900 via-stone-950 to-stone-950">
+      <div class="scroll-parallax-img absolute inset-0">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80')] bg-cover bg-center opacity-50"></div>
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-b from-stone-950/30 via-transparent to-stone-950"></div>
+    </div>
+
+    <div class="relative z-10 text-center px-6 max-w-5xl hero-text-parallax">
+      <div class="reveal">
+        <p class="text-amber-400 text-sm tracking-[0.3em] uppercase mb-6 font-medium">Travel Photography</p>
+      </div>
+      <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl text-stone-50 leading-[0.9] mb-8 reveal" style="transition-delay: 0.1s">
+        Stories Written<br/>
+        <span class="italic text-gradient">in Light</span>
+      </h1>
+      <p class="text-stone-400 text-lg sm:text-xl max-w-2xl mx-auto mb-12 reveal" style="transition-delay: 0.2s">
+        Exploring the world's most extraordinary landscapes and cultures, one frame at a time.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center reveal" style="transition-delay: 0.3s">
+        <a href="/gallery" class="magnetic inline-flex items-center justify-center gap-2 px-8 py-4 bg-amber-400 text-stone-950 font-medium tracking-wider uppercase text-sm rounded-full hover:bg-amber-300 transition-colors duration-300">
+          View Gallery
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="/blog" class="magnetic inline-flex items-center justify-center gap-2 px-8 py-4 border border-stone-600 text-stone-300 font-medium tracking-wider uppercase text-sm rounded-full hover:border-stone-400 hover:text-stone-100 transition-all duration-300">
+          Read Journal
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-stone-600">
+      <span class="text-xs tracking-widest uppercase">Scroll</span>
+      <div class="w-px h-12 bg-gradient-to-b from-stone-600 to-transparent animate-pulse"></div>
+    </div>
+  </section>
+
+  <!-- Stats bar -->
+  <section class="border-y border-stone-800/50 py-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 stagger">
+        {stats.map(stat => (
+          <div class="text-center">
+            <div class="text-3xl sm:text-4xl font-display text-stone-100 mb-1">{stat.number}</div>
+            <div class="text-stone-500 text-sm tracking-widest uppercase">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Galleries - Horizontal Scroll -->
+  <section class="py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 mb-12">
+      <div class="flex items-end justify-between reveal">
+        <div>
+          <p class="text-amber-400 text-sm tracking-[0.3em] uppercase mb-3">Collections</p>
+          <h2 class="font-display text-4xl lg:text-5xl text-stone-100">Featured Galleries</h2>
+        </div>
+        <a href="/gallery" class="hidden sm:inline-flex items-center gap-2 text-stone-400 hover:text-amber-400 transition-colors text-sm tracking-wider uppercase">
+          View All
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="horizontal-scroll gap-6 px-6 lg:px-8 pb-4">
+      {galleries.map((gallery, i) => (
+        <a href={`/gallery/${gallery.slug}`} class="group relative w-[85vw] sm:w-[60vw] lg:w-[40vw] aspect-[4/5] rounded-2xl overflow-hidden img-zoom reveal" style={`transition-delay: ${i * 0.1}s`}>
+          <img
+            src={`https://images.unsplash.com/photo-${['1504893524553-b855bce32c67', '1493976040374-85c8e12f0c0e', '1539635278303-d4002c07eae3', '1531794999-4d7e1a1b5e27'][i]}?w=800&q=80`}
+            alt={gallery.name}
+            class="absolute inset-0 w-full h-full object-cover"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/20 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-8">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-amber-400 text-xs tracking-widest uppercase">{gallery.count} Photos</span>
+            </div>
+            <h3 class="font-display text-3xl text-stone-100 mb-2 group-hover:text-amber-400 transition-colors duration-300">{gallery.name}</h3>
+            <p class="text-stone-400 text-sm">{gallery.description}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Featured Image - Full Bleed -->
+  <section class="relative h-[70vh] lg:h-[80vh] overflow-hidden">
+    <div class="parallax absolute inset-0" data-speed="-0.15">
+      <img
+        src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80"
+        alt="Mountain landscape"
+        class="w-full h-[120%] object-cover"
+        loading="lazy"
+      />
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-transparent to-stone-950/50"></div>
+    <div class="absolute inset-0 flex items-center justify-center">
+      <blockquote class="text-center px-6 max-w-3xl reveal">
+        <p class="font-display text-3xl sm:text-4xl lg:text-5xl text-stone-100 italic leading-snug mb-6">
+          "The world is a book, and those who do not travel read only one page."
+        </p>
+        <cite class="text-stone-400 text-sm tracking-widest uppercase not-italic">— Saint Augustine</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Latest Journal Entries -->
+  <section class="py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-end justify-between mb-16 reveal">
+        <div>
+          <p class="text-amber-400 text-sm tracking-[0.3em] uppercase mb-3">Journal</p>
+          <h2 class="font-display text-4xl lg:text-5xl text-stone-100">Latest Stories</h2>
+        </div>
+        <a href="/blog" class="hidden sm:inline-flex items-center gap-2 text-stone-400 hover:text-amber-400 transition-colors text-sm tracking-wider uppercase">
+          All Posts
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 stagger">
+        {blogPosts.map((post, i) => (
+          <a href={`/blog/${post.slug}`} class="group">
+            <div class="aspect-[16/10] rounded-xl overflow-hidden mb-6 img-zoom">
+              <img
+                src={`https://images.unsplash.com/photo-${['1531366936337-7c912a4589a7', '1478436127897-769e1b3f0f36', '1489493887464-892be6d1daae'][i]}?w=600&q=80`}
+                alt={post.title}
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-amber-400 text-xs tracking-widest uppercase">{post.category}</span>
+              <span class="text-stone-700">·</span>
+              <span class="text-stone-500 text-xs">{post.readTime}</span>
+            </div>
+            <h3 class="font-display text-xl text-stone-100 mb-3 group-hover:text-amber-400 transition-colors duration-300">{post.title}</h3>
+            <p class="text-stone-500 text-sm leading-relaxed mb-3">{post.excerpt}</p>
+            <span class="text-stone-600 text-xs">{post.date}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter / CTA -->
+  <section class="py-24 lg:py-32 border-t border-stone-800/50">
+    <div class="max-w-3xl mx-auto px-6 lg:px-8 text-center reveal">
+      <p class="text-amber-400 text-sm tracking-[0.3em] uppercase mb-4">Stay Inspired</p>
+      <h2 class="font-display text-3xl lg:text-4xl text-stone-100 mb-4">Join the Journey</h2>
+      <p class="text-stone-400 mb-8">Monthly stories, behind-the-scenes, and exclusive photo drops delivered to your inbox.</p>
+      <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+        <input
+          type="email"
+          placeholder="your@email.com"
+          class="flex-1 px-5 py-3 bg-stone-900 border border-stone-700 rounded-full text-stone-300 placeholder-stone-600 focus:outline-none focus:border-amber-400/50 transition-colors text-sm"
+        />
+        <button type="submit" class="magnetic px-8 py-3 bg-amber-400 text-stone-950 rounded-full font-medium text-sm tracking-wider uppercase hover:bg-amber-300 transition-colors">
+          Subscribe
+        </button>
+      </form>
+      <p class="text-stone-700 text-xs mt-4">No spam. Unsubscribe anytime.</p>
+    </div>
+  </section>
+</Layout>

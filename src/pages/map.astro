@@ -1,0 +1,154 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const locations = [
+  { name: 'Dolomites', country: 'Italy', lat: 46.4102, lng: 11.8440, photos: 12, image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80' },
+  { name: 'Kyoto', country: 'Japan', lat: 35.0116, lng: 135.7681, photos: 18, image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400&q=80' },
+  { name: 'Skógafoss', country: 'Iceland', lat: 63.5321, lng: -19.5114, photos: 24, image: 'https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=400&q=80' },
+  { name: 'Marrakech', country: 'Morocco', lat: 31.6295, lng: -7.9811, photos: 15, image: 'https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=400&q=80' },
+  { name: 'Torres del Paine', country: 'Chile', lat: -51.2538, lng: -72.3469, photos: 22, image: 'https://images.unsplash.com/photo-1531794999-4d7e1a1b5e27?w=400&q=80' },
+  { name: 'Jökulsárlón', country: 'Iceland', lat: 64.0784, lng: -16.2306, photos: 9, image: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=400&q=80' },
+  { name: 'Sahara', country: 'Morocco', lat: 31.0000, lng: -4.0000, photos: 11, image: 'https://images.unsplash.com/photo-1526772662000-3f88f10405ff?w=400&q=80' },
+  { name: 'Tokyo', country: 'Japan', lat: 35.6762, lng: 139.6503, photos: 27, image: 'https://images.unsplash.com/photo-1551524559-8af4e6624178?w=400&q=80' },
+  { name: 'Angkor Wat', country: 'Cambodia', lat: 13.4125, lng: 103.8670, photos: 14, image: 'https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?w=400&q=80' },
+  { name: 'Algarve', country: 'Portugal', lat: 37.0179, lng: -7.9304, photos: 8, image: 'https://images.unsplash.com/photo-1494783367193-149034c05e8f?w=400&q=80' },
+];
+---
+
+<Layout title="Photo Map — Wanderlens">
+  <section class="pt-32 pb-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="max-w-2xl reveal">
+        <p class="text-amber-400 text-sm tracking-[0.3em] uppercase mb-4">Explore</p>
+        <h1 class="font-display text-5xl lg:text-6xl text-stone-100 mb-6">Photo Map</h1>
+        <p class="text-stone-400 text-lg">Every pin is a story. Explore the world through the places I've captured.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map container -->
+  <section class="py-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="rounded-2xl overflow-hidden border border-stone-800/50 relative" style="height: 70vh;">
+        <div id="map" class="w-full h-full"></div>
+        <!-- Fallback if no Mapbox token -->
+        <div id="mapFallback" class="absolute inset-0 bg-stone-900 flex items-center justify-center hidden">
+          <div class="text-center px-6">
+            <p class="text-stone-400 mb-4">Add your Mapbox access token to enable the interactive map.</p>
+            <code class="text-amber-400 text-sm bg-stone-800 px-4 py-2 rounded-lg">MAPBOX_TOKEN in map.astro</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location cards below map -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <h2 class="font-display text-2xl text-stone-100 mb-8 reveal">All Locations</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 stagger">
+        {locations.map(loc => (
+          <button class="location-card group text-left rounded-xl overflow-hidden bg-stone-900/30 border border-stone-800/30 hover:border-amber-400/30 transition-all duration-300" data-lat={loc.lat} data-lng={loc.lng}>
+            <div class="aspect-[4/3] overflow-hidden img-zoom">
+              <img src={loc.image} alt={loc.name} class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div class="p-3">
+              <p class="text-stone-100 text-sm font-medium group-hover:text-amber-400 transition-colors">{loc.name}</p>
+              <p class="text-stone-500 text-xs">{loc.country} &middot; {loc.photos} photos</p>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.css" rel="stylesheet" />
+
+<script define:vars={{ locations }}>
+  // =============================================
+  // MAPBOX MAP
+  // =============================================
+  import mapboxgl from 'mapbox-gl';
+
+  const MAPBOX_TOKEN = 'YOUR_MAPBOX_TOKEN_HERE';
+
+  const mapEl = document.getElementById('map');
+  const fallback = document.getElementById('mapFallback');
+
+  if (MAPBOX_TOKEN === 'YOUR_MAPBOX_TOKEN_HERE' || !MAPBOX_TOKEN) {
+    // Show fallback
+    if (fallback) fallback.classList.remove('hidden');
+    if (mapEl) mapEl.style.display = 'none';
+  } else {
+    mapboxgl.accessToken = MAPBOX_TOKEN;
+
+    const map = new mapboxgl.Map({
+      container: 'map',
+      style: 'mapbox://styles/mapbox/dark-v11',
+      center: [20, 30],
+      zoom: 1.8,
+      pitch: 0,
+      bearing: 0,
+      antialias: true,
+      projection: 'globe' as any,
+    });
+
+    map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right');
+
+    map.on('style.load', () => {
+      map.setFog({
+        color: '#0c0a09',
+        'high-color': '#1c1917',
+        'horizon-blend': 0.05,
+        'space-color': '#0c0a09',
+        'star-intensity': 0.3,
+      } as any);
+    });
+
+    map.on('load', () => {
+      locations.forEach((loc: any) => {
+        const popup = new mapboxgl.Popup({
+          offset: 25,
+          closeButton: true,
+          maxWidth: '240px',
+        }).setHTML(`
+          <div style="padding: 0;">
+            <img src="${loc.image}" alt="${loc.name}" style="width: 100%; height: 120px; object-fit: cover; border-radius: 0.75rem 0.75rem 0 0;" />
+            <div style="padding: 0.75rem;">
+              <p style="color: #f5f5f4; font-weight: 600; font-size: 0.9rem; margin: 0 0 0.25rem 0;">${loc.name}</p>
+              <p style="color: #78716c; font-size: 0.75rem; margin: 0;">${loc.country} &middot; ${loc.photos} photos</p>
+            </div>
+          </div>
+        `);
+
+        const markerEl = document.createElement('div');
+        markerEl.style.width = '14px';
+        markerEl.style.height = '14px';
+        markerEl.style.borderRadius = '50%';
+        markerEl.style.background = '#fbbf24';
+        markerEl.style.border = '2px solid #0c0a09';
+        markerEl.style.boxShadow = '0 0 10px rgba(251, 191, 36, 0.4)';
+        markerEl.style.cursor = 'pointer';
+        markerEl.style.transition = 'transform 0.2s';
+        markerEl.addEventListener('mouseenter', () => { markerEl.style.transform = 'scale(1.4)'; });
+        markerEl.addEventListener('mouseleave', () => { markerEl.style.transform = 'scale(1)'; });
+
+        new mapboxgl.Marker({ element: markerEl })
+          .setLngLat([loc.lng, loc.lat])
+          .setPopup(popup)
+          .addTo(map);
+      });
+    });
+
+    // Location card clicks fly to location
+    document.querySelectorAll('.location-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const lat = parseFloat((card as HTMLElement).dataset.lat || '0');
+        const lng = parseFloat((card as HTMLElement).dataset.lng || '0');
+        map.flyTo({ center: [lng, lat], zoom: 8, duration: 2000 });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  }
+</script>

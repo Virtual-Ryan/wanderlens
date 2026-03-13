@@ -1,0 +1,233 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Chasing the Northern Lights in Iceland — Wanderlens" description="Three weeks spent in the Icelandic highlands, waiting for the aurora to paint the sky.">
+  <!-- Reading progress bar -->
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <article>
+    <!-- Hero -->
+    <div class="relative h-[60vh] lg:h-[70vh] overflow-hidden">
+      <div class="scroll-parallax-img absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1920&q=80"
+          alt="Northern Lights over Iceland"
+          class="absolute inset-0 w-full h-full object-cover"
+        />
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/30 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-8 lg:p-16">
+        <div class="max-w-3xl mx-auto">
+          <div class="flex items-center gap-3 mb-4 reveal">
+            <span class="text-amber-400 text-xs tracking-widest uppercase">Adventure</span>
+            <span class="text-stone-600">·</span>
+            <span class="text-stone-400 text-sm">8 min read</span>
+            <span class="text-stone-600">·</span>
+            <span class="text-stone-400 text-sm">February 28, 2026</span>
+          </div>
+          <h1 class="font-display text-4xl lg:text-5xl text-stone-100 leading-tight reveal" style="transition-delay: 0.1s">Chasing the Northern Lights in Iceland</h1>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-6 lg:px-8 py-16" id="articleContent">
+      <div class="prose">
+        <p class="text-xl text-stone-300 leading-relaxed mb-8 scroll-reveal">
+          There's a moment — just before the aurora appears — when the sky holds its breath. The stars seem to pulse a little brighter, the silence deepens, and then, like a curtain being drawn across the cosmos, ribbons of green light begin to dance.
+        </p>
+
+        <h2 class="scroll-reveal">The Journey North</h2>
+        <p class="scroll-reveal">
+          I arrived in Reykjavik on a gray February morning, the kind where the sky and sea blur into a single slate canvas. My plan was ambitious: three weeks driving the ring road, sleeping in my converted van, chasing clear skies and solar activity forecasts like a storm chaser pursues tornadoes.
+        </p>
+        <p class="scroll-reveal">
+          The first few days were spent acclimatizing — both to the cold (regularly dipping to -15°C) and to Iceland's particular relationship with light. In winter, you get roughly five hours of daylight, bookended by the most extraordinary golden hours I've ever witnessed. The sun barely clears the horizon, painting everything in warm amber for hours.
+        </p>
+
+        <!-- Full-width breakout image -->
+        <div class="img-breakout clip-reveal">
+          <img src="https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=1920&q=80" alt="Icelandic waterfall in winter" class="w-full" style="border-radius: 0; margin: 0;" />
+        </div>
+
+        <h2 class="scroll-reveal">Waiting for the Show</h2>
+        <p class="scroll-reveal">
+          Aurora photography is an exercise in patience. You study the KP index, cloud cover maps, and solar wind data. You drive hours to find clear patches in the clouds. You stand in the freezing dark, camera pointed at the sky, and you wait.
+        </p>
+        <p class="scroll-reveal">
+          My first encounter came on night four, parked near Jökulsárlón glacier lagoon. I'd almost given up when a faint green glow appeared to the north. Within twenty minutes, the entire sky was alive — curtains of green, purple, and pink light rippling and folding like fabric in the wind.
+        </p>
+
+        <blockquote class="scroll-reveal">
+          "The aurora doesn't care about your schedule, your comfort, or your expectations. It appears when it appears, and all you can do is be ready."
+        </blockquote>
+
+        <h2 class="scroll-reveal">Technical Notes</h2>
+        <p class="scroll-reveal">
+          For those interested in the technical side: I shot everything on my Sony A7R V with the 14mm f/1.8 GM. Typical settings were ISO 3200, f/1.8, with exposures between 4-10 seconds depending on the activity level. Faster curtains need shorter exposures to preserve detail in the aurora's structure.
+        </p>
+        <p class="scroll-reveal">
+          The biggest challenge isn't the camera settings — it's keeping your batteries alive in sub-zero temperatures. I kept spares in my jacket pockets, rotating them every 30 minutes. A good headlamp with a red light mode is essential for navigating your gear without ruining your night vision.
+        </p>
+
+        <div class="img-breakout clip-reveal">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80" alt="Dramatic mountain landscape at sunset" class="w-full" style="border-radius: 0; margin: 0;" />
+        </div>
+
+        <h2 class="scroll-reveal">What I Learned</h2>
+        <p class="scroll-reveal">
+          Three weeks in Iceland's winter taught me more about patience and presence than any meditation retreat. When you spend hours in the dark waiting for something that might never come, you learn to find beauty in the waiting itself — in the sound of ice cracking on a glacier, in the way moonlight turns snow into silver, in the profound silence of a landscape that asks nothing of you.
+        </p>
+        <p class="scroll-reveal">
+          The aurora will bring you to your knees. Not because it's beautiful — though it is — but because it reminds you that the universe is capable of such casual magnificence. That these lights are just charged particles from the sun colliding with our atmosphere, and yet they create something that has inspired myths and legends for thousands of years.
+        </p>
+        <p class="scroll-reveal">
+          I'll be back next winter. The sky still has stories to tell.
+        </p>
+      </div>
+
+      <!-- Tags -->
+      <div class="flex flex-wrap gap-2 mt-12 pt-8 border-t border-stone-800/50">
+        {['Iceland', 'Northern Lights', 'Aurora', 'Landscape', 'Winter'].map(tag => (
+          <span class="px-4 py-1.5 bg-stone-900 text-stone-400 rounded-full text-xs tracking-wider hover:bg-stone-800 transition-colors cursor-pointer">{tag}</span>
+        ))}
+      </div>
+
+      <!-- Author -->
+      <div class="flex items-center gap-4 mt-12 p-6 rounded-2xl bg-stone-900/50 border border-stone-800/50 reveal">
+        <div class="w-14 h-14 rounded-full bg-stone-800 flex items-center justify-center">
+          <span class="text-amber-400 font-display text-xl">W</span>
+        </div>
+        <div>
+          <p class="text-stone-100 font-medium">Wanderlens</p>
+          <p class="text-stone-500 text-sm">Travel photographer exploring the world's most extraordinary landscapes and cultures.</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="flex justify-between mt-12 pt-8 border-t border-stone-800/50">
+        <a href="/blog" class="inline-flex items-center gap-2 text-stone-400 hover:text-amber-400 transition-colors text-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/></svg>
+          Back to Journal
+        </a>
+        <a href="/blog/hidden-temples-kyoto" class="inline-flex items-center gap-2 text-stone-400 hover:text-amber-400 transition-colors text-sm">
+          Next Post
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Ambient Audio Player -->
+  <div class="audio-player glass" id="audioPlayer">
+    <button id="audioToggle" class="flex items-center gap-3 text-sm text-stone-400 hover:text-stone-200 transition-colors">
+      <div class="audio-bars">
+        <div class="audio-bar" style="height: 4px;"></div>
+        <div class="audio-bar" style="height: 4px;"></div>
+        <div class="audio-bar" style="height: 4px;"></div>
+        <div class="audio-bar" style="height: 4px;"></div>
+      </div>
+      <span id="audioLabel">Ambient Sound</span>
+    </button>
+  </div>
+</Layout>
+
+<script>
+  // =============================================
+  // READING PROGRESS
+  // =============================================
+  const readingProgress = document.getElementById('readingProgress');
+  const articleContent = document.getElementById('articleContent');
+
+  if (readingProgress && articleContent) {
+    window.addEventListener('scroll', () => {
+      const contentTop = articleContent.offsetTop;
+      const contentHeight = articleContent.offsetHeight;
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+
+      const progress = Math.max(0, Math.min(1,
+        (scrollY - contentTop + windowHeight * 0.5) / contentHeight
+      ));
+      readingProgress.style.transform = `scaleX(${progress})`;
+    });
+  }
+
+  // =============================================
+  // AMBIENT AUDIO
+  // =============================================
+  const audioPlayer = document.getElementById('audioPlayer');
+  const audioToggle = document.getElementById('audioToggle');
+  const audioLabel = document.getElementById('audioLabel');
+
+  // Create ambient audio context with synthesized wind/nature
+  let audioCtx: AudioContext | null = null;
+  let isPlaying = false;
+  let noiseNode: AudioBufferSourceNode | null = null;
+  let gainNode: GainNode | null = null;
+
+  function createAmbientAudio() {
+    audioCtx = new AudioContext();
+
+    // Create brown noise (wind-like)
+    const bufferSize = audioCtx.sampleRate * 10;
+    const buffer = audioCtx.createBuffer(2, bufferSize, audioCtx.sampleRate);
+
+    for (let channel = 0; channel < 2; channel++) {
+      const data = buffer.getChannelData(channel);
+      let lastOut = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        data[i] = (lastOut + 0.02 * white) / 1.02;
+        lastOut = data[i];
+        data[i] *= 3.5;
+      }
+    }
+
+    noiseNode = audioCtx.createBufferSource();
+    noiseNode.buffer = buffer;
+    noiseNode.loop = true;
+
+    // Low-pass filter for gentle wind
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 400;
+    filter.Q.value = 0.7;
+
+    // Gain
+    gainNode = audioCtx.createGain();
+    gainNode.gain.value = 0;
+
+    // Connect
+    noiseNode.connect(filter);
+    filter.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    noiseNode.start();
+
+    // Fade in
+    gainNode.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 2);
+  }
+
+  audioToggle?.addEventListener('click', () => {
+    if (!isPlaying) {
+      createAmbientAudio();
+      isPlaying = true;
+      audioPlayer?.classList.add('playing');
+      if (audioLabel) audioLabel.textContent = 'Arctic Wind';
+    } else {
+      // Fade out and stop
+      if (gainNode && audioCtx) {
+        gainNode.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 1);
+        setTimeout(() => {
+          noiseNode?.stop();
+          audioCtx?.close();
+          audioCtx = null;
+        }, 1100);
+      }
+      isPlaying = false;
+      audioPlayer?.classList.remove('playing');
+      if (audioLabel) audioLabel.textContent = 'Ambient Sound';
+    }
+  });
+</script>

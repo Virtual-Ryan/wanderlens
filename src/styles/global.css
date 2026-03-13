@@ -1,0 +1,682 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-stone-950: #0c0a09;
+  --color-stone-900: #1c1917;
+  --color-stone-800: #292524;
+  --color-stone-700: #44403c;
+  --color-stone-600: #57534e;
+  --color-stone-500: #78716c;
+  --color-stone-400: #a8a29e;
+  --color-stone-300: #d6d3d1;
+  --color-stone-200: #e7e5e3;
+  --color-stone-100: #f5f5f4;
+  --color-stone-50: #fafaf9;
+
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* =========================================
+   LENIS SMOOTH SCROLL OVERRIDES
+   ========================================= */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Base */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-stone-700) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-stone-700);
+  border-radius: 3px;
+}
+
+/* =========================================
+   VIEW TRANSITIONS
+   ========================================= */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.4s;
+  animation-timing-function: var(--ease-out-expo);
+}
+
+/* =========================================
+   CUSTOM CURSOR
+   ========================================= */
+.cursor-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-amber-400);
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s var(--ease-out-expo),
+              height 0.3s var(--ease-out-expo),
+              background 0.3s,
+              opacity 0.3s;
+  mix-blend-mode: difference;
+}
+
+.cursor-ring {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s var(--ease-out-expo),
+              height 0.4s var(--ease-out-expo),
+              border-color 0.3s,
+              background 0.3s;
+}
+
+/* "View" text cursor on images */
+.cursor-view-text {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  color: var(--color-stone-100);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out-expo);
+}
+
+/* Cursor states */
+body.cursor-hover-img .cursor-dot {
+  width: 80px;
+  height: 80px;
+  background: rgba(251, 191, 36, 0.15);
+  backdrop-filter: blur(4px);
+}
+body.cursor-hover-img .cursor-ring {
+  width: 80px;
+  height: 80px;
+  border-color: rgba(251, 191, 36, 0.6);
+}
+body.cursor-hover-img .cursor-view-text {
+  opacity: 1;
+}
+
+body.cursor-hover-link .cursor-dot {
+  width: 50px;
+  height: 50px;
+  background: rgba(251, 191, 36, 0.1);
+}
+body.cursor-hover-link .cursor-ring {
+  width: 50px;
+  height: 50px;
+  border-color: var(--color-amber-400);
+}
+
+/* Cursor glow (subtle ambient) */
+.cursor-glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.04) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  z-index: 9997;
+  transition: opacity 0.3s;
+}
+
+/* =========================================
+   SCROLL-DRIVEN ANIMATIONS (CSS native)
+   ========================================= */
+
+/* Fade-in on scroll using CSS animation-timeline */
+@keyframes scroll-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scroll-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scroll-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scroll-parallax {
+  from { transform: translateY(-5%); }
+  to { transform: translateY(5%); }
+}
+
+/* Apply scroll-driven animations where supported */
+@supports (animation-timeline: view()) {
+  .scroll-reveal {
+    animation: scroll-fade-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+
+  .scroll-scale {
+    animation: scroll-scale-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+  }
+
+  .scroll-slide {
+    animation: scroll-slide-left linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+
+  .scroll-parallax-img {
+    animation: scroll-parallax linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+
+  /* Hero text parallax */
+  .hero-text-parallax {
+    animation: scroll-parallax linear both;
+    animation-timeline: scroll();
+    animation-range: 0vh 100vh;
+  }
+}
+
+/* =========================================
+   GSAP-POWERED REVEAL FALLBACKS
+   ========================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+}
+.reveal-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Stagger children */
+.stagger > * {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+}
+.stagger.visible > *:nth-child(1) { transition-delay: 0s; }
+.stagger.visible > *:nth-child(2) { transition-delay: 0.1s; }
+.stagger.visible > *:nth-child(3) { transition-delay: 0.15s; }
+.stagger.visible > *:nth-child(4) { transition-delay: 0.2s; }
+.stagger.visible > *:nth-child(5) { transition-delay: 0.25s; }
+.stagger.visible > *:nth-child(6) { transition-delay: 0.3s; }
+.stagger.visible > *:nth-child(7) { transition-delay: 0.35s; }
+.stagger.visible > *:nth-child(8) { transition-delay: 0.4s; }
+.stagger.visible > *:nth-child(9) { transition-delay: 0.45s; }
+.stagger.visible > * {
+  opacity: 0;
+  transform: translateY(30px);
+}
+.stagger.visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   PARALLAX
+   ========================================= */
+.parallax {
+  will-change: transform;
+}
+
+/* =========================================
+   GLASSMORPHISM
+   ========================================= */
+.glass {
+  background: rgba(28, 25, 23, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================
+   IMAGE EFFECTS
+   ========================================= */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 0.7s var(--ease-out-expo), filter 0.7s var(--ease-out-expo);
+}
+.img-zoom:hover img {
+  transform: scale(1.05);
+}
+
+/* Blur-up image placeholder */
+.blur-up {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-stone-900);
+}
+.blur-up .placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(20px);
+  transform: scale(1.1);
+  transition: opacity 0.6s var(--ease-out-expo);
+  z-index: 1;
+}
+.blur-up .placeholder.loaded {
+  opacity: 0;
+}
+.blur-up img.full {
+  position: relative;
+  z-index: 0;
+}
+
+/* Image clip-path reveal on scroll */
+.clip-reveal {
+  clip-path: inset(10% 10% 10% 10%);
+  transition: clip-path 1s var(--ease-out-expo);
+}
+.clip-reveal.visible {
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+/* =========================================
+   MAGNETIC BUTTONS
+   ========================================= */
+.magnetic {
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+/* =========================================
+   TEXT GRADIENT
+   ========================================= */
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-stone-100) 0%, var(--color-amber-400) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* =========================================
+   HORIZONTAL SCROLL
+   ========================================= */
+.horizontal-scroll {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.horizontal-scroll::-webkit-scrollbar {
+  display: none;
+}
+.horizontal-scroll > * {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   BENTO GRID
+   ========================================= */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 200px;
+  gap: 1rem;
+}
+@media (max-width: 1024px) {
+  .bento-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 180px;
+  }
+}
+@media (max-width: 640px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 150px;
+  }
+}
+.bento-item-tall { grid-row: span 2; }
+.bento-item-wide { grid-column: span 2; }
+.bento-item-large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* =========================================
+   LIGHTBOX
+   ========================================= */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease-out-expo);
+}
+.lightbox-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+.lightbox-overlay img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  transform: scale(0.9);
+  transition: transform 0.4s var(--ease-out-expo);
+}
+.lightbox-overlay.active img {
+  transform: scale(1);
+}
+
+/* EXIF data panel in lightbox */
+.lightbox-exif {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.lightbox-overlay.active .lightbox-exif {
+  opacity: 1;
+}
+
+/* =========================================
+   BLOG PROSE
+   ========================================= */
+.prose {
+  color: var(--color-stone-300);
+  line-height: 1.8;
+  font-size: 1.125rem;
+}
+.prose h1, .prose h2, .prose h3 {
+  color: var(--color-stone-100);
+  font-family: var(--font-display);
+  line-height: 1.2;
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+}
+.prose h1 { font-size: 2.5rem; }
+.prose h2 { font-size: 1.875rem; }
+.prose h3 { font-size: 1.5rem; }
+.prose p { margin-bottom: 1.5em; }
+.prose img {
+  border-radius: 0.5rem;
+  margin: 2em 0;
+  width: 100%;
+}
+.prose a {
+  color: var(--color-amber-400);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.prose blockquote {
+  border-left: 3px solid var(--color-amber-400);
+  padding-left: 1.5em;
+  font-style: italic;
+  color: var(--color-stone-400);
+  margin: 2em 0;
+}
+.prose ul, .prose ol {
+  padding-left: 1.5em;
+  margin-bottom: 1.5em;
+}
+.prose li {
+  margin-bottom: 0.5em;
+}
+.prose code {
+  background: var(--color-stone-800);
+  padding: 0.2em 0.4em;
+  border-radius: 0.25rem;
+  font-size: 0.9em;
+}
+
+/* Full-width image breakout in prose */
+.prose .img-breakout {
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  width: 100vw;
+  max-width: 100vw;
+  border-radius: 0;
+}
+
+/* =========================================
+   AMBIENT AUDIO PLAYER
+   ========================================= */
+.audio-player {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  transition: all 0.4s var(--ease-out-expo);
+}
+.audio-player .audio-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+}
+.audio-player .audio-bar {
+  width: 3px;
+  background: var(--color-amber-400);
+  border-radius: 1px;
+  transition: height 0.2s;
+}
+.audio-player.playing .audio-bar:nth-child(1) { animation: audioBar 0.8s ease-in-out infinite; }
+.audio-player.playing .audio-bar:nth-child(2) { animation: audioBar 0.6s ease-in-out infinite 0.1s; }
+.audio-player.playing .audio-bar:nth-child(3) { animation: audioBar 0.9s ease-in-out infinite 0.2s; }
+.audio-player.playing .audio-bar:nth-child(4) { animation: audioBar 0.7s ease-in-out infinite 0.15s; }
+
+@keyframes audioBar {
+  0%, 100% { height: 4px; }
+  50% { height: 16px; }
+}
+
+/* =========================================
+   LOADING SCREEN
+   ========================================= */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--color-stone-950);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  transition: opacity 0.8s var(--ease-out-expo), visibility 0.8s;
+}
+.loader.loaded {
+  opacity: 0;
+  visibility: hidden;
+}
+.loader-logo {
+  font-family: var(--font-display);
+  color: var(--color-stone-100);
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  opacity: 0;
+  animation: loaderFade 0.6s 0.2s forwards;
+}
+.loader-bar {
+  width: 120px;
+  height: 2px;
+  background: var(--color-stone-800);
+  overflow: hidden;
+  border-radius: 1px;
+}
+.loader-bar::after {
+  content: '';
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: var(--color-amber-400);
+  animation: loading 1s ease-in-out infinite;
+}
+.loader-percent {
+  color: var(--color-stone-600);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  font-variant-numeric: tabular-nums;
+}
+@keyframes loading {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+@keyframes loaderFade {
+  to { opacity: 1; }
+}
+
+/* =========================================
+   NOISE OVERLAY
+   ========================================= */
+.noise::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* =========================================
+   SCROLL PROGRESS BAR
+   ========================================= */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--color-amber-400);
+  z-index: 10001;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress-fill linear both;
+    animation-timeline: scroll();
+  }
+}
+
+@keyframes scroll-progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* =========================================
+   MAPBOX OVERRIDES
+   ========================================= */
+.mapboxgl-popup-content {
+  background: var(--color-stone-900) !important;
+  border: 1px solid var(--color-stone-700) !important;
+  border-radius: 0.75rem !important;
+  padding: 0 !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+}
+.mapboxgl-popup-tip {
+  border-top-color: var(--color-stone-900) !important;
+}
+.mapboxgl-popup-close-button {
+  color: var(--color-stone-400) !important;
+  font-size: 1.25rem !important;
+  padding: 0.5rem !important;
+}
+
+/* =========================================
+   READING PROGRESS (blog)
+   ========================================= */
+.reading-progress {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-amber-400), var(--color-amber-500));
+  z-index: 999;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.1s linear;
+}

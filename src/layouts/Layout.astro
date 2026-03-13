@@ -1,0 +1,515 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+}
+
+const { title, description = 'Travel photography exploring the world\'s most extraordinary landscapes and cultures.', image = '/og-image.jpg' } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={image} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <title>{title}</title>
+  <meta name="view-transition" content="same-origin" />
+</head>
+<body class="bg-stone-950 text-stone-300 font-sans antialiased noise">
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Loading screen -->
+  <div class="loader" id="loader">
+    <div class="loader-logo">Wanderlens</div>
+    <div class="loader-bar"></div>
+    <div class="loader-percent" id="loaderPercent">0%</div>
+  </div>
+
+  <!-- Custom cursor (desktop only) -->
+  <div class="cursor-dot hidden lg:block" id="cursorDot"></div>
+  <div class="cursor-ring hidden lg:block" id="cursorRing"></div>
+  <div class="cursor-view-text hidden lg:block" id="cursorViewText">View</div>
+  <div class="cursor-glow hidden lg:block" id="cursorGlow"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-[1000] transition-all duration-500" id="navbar">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="/" class="group flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full border border-amber-400/30 flex items-center justify-center group-hover:border-amber-400 transition-colors duration-300">
+            <span class="text-amber-400 font-display text-lg font-bold">W</span>
+          </div>
+          <span class="font-display text-stone-100 text-lg tracking-wide hidden sm:block">Wanderlens</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a href="/" class="nav-link text-sm tracking-widest uppercase text-stone-400 hover:text-stone-100 transition-colors duration-300">Home</a>
+          <a href="/gallery" class="nav-link text-sm tracking-widest uppercase text-stone-400 hover:text-stone-100 transition-colors duration-300">Gallery</a>
+          <a href="/blog" class="nav-link text-sm tracking-widest uppercase text-stone-400 hover:text-stone-100 transition-colors duration-300">Journal</a>
+          <a href="/map" class="nav-link text-sm tracking-widest uppercase text-stone-400 hover:text-stone-100 transition-colors duration-300">Map</a>
+          <a href="/about" class="nav-link text-sm tracking-widest uppercase text-stone-400 hover:text-stone-100 transition-colors duration-300">About</a>
+          <a href="/contact" class="magnetic inline-flex items-center gap-2 px-5 py-2.5 border border-amber-400/30 text-amber-400 text-sm tracking-widest uppercase hover:bg-amber-400 hover:text-stone-950 transition-all duration-300 rounded-full">
+            Contact
+          </a>
+        </div>
+
+        <button class="md:hidden flex flex-col gap-1.5 p-2" id="menuBtn" aria-label="Toggle menu">
+          <span class="w-6 h-px bg-stone-300 transition-all duration-300 origin-center" id="menuLine1"></span>
+          <span class="w-6 h-px bg-stone-300 transition-all duration-300" id="menuLine2"></span>
+          <span class="w-4 h-px bg-stone-300 transition-all duration-300 origin-center" id="menuLine3"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="fixed inset-0 z-[999] bg-stone-950/98 backdrop-blur-xl flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500" id="mobileMenu">
+    <div class="flex flex-col items-center gap-8">
+      <a href="/" class="font-display text-4xl text-stone-100 hover:text-amber-400 transition-colors">Home</a>
+      <a href="/gallery" class="font-display text-4xl text-stone-100 hover:text-amber-400 transition-colors">Gallery</a>
+      <a href="/blog" class="font-display text-4xl text-stone-100 hover:text-amber-400 transition-colors">Journal</a>
+      <a href="/map" class="font-display text-4xl text-stone-100 hover:text-amber-400 transition-colors">Map</a>
+      <a href="/about" class="font-display text-4xl text-stone-100 hover:text-amber-400 transition-colors">About</a>
+      <a href="/contact" class="font-display text-4xl text-stone-100 hover:text-amber-400 transition-colors">Contact</a>
+    </div>
+  </div>
+
+  <main>
+    <slot />
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-800/50 mt-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div>
+          <a href="/" class="font-display text-2xl text-stone-100">Wanderlens</a>
+          <p class="mt-4 text-stone-500 text-sm leading-relaxed max-w-xs">
+            Capturing the world's most extraordinary moments, one frame at a time.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-stone-100 text-sm tracking-widest uppercase mb-4">Navigate</h4>
+          <div class="flex flex-col gap-3">
+            <a href="/" class="text-stone-500 hover:text-stone-300 transition-colors text-sm">Home</a>
+            <a href="/gallery" class="text-stone-500 hover:text-stone-300 transition-colors text-sm">Gallery</a>
+            <a href="/blog" class="text-stone-500 hover:text-stone-300 transition-colors text-sm">Journal</a>
+            <a href="/map" class="text-stone-500 hover:text-stone-300 transition-colors text-sm">Map</a>
+            <a href="/about" class="text-stone-500 hover:text-stone-300 transition-colors text-sm">About</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-stone-100 text-sm tracking-widest uppercase mb-4">Connect</h4>
+          <div class="flex flex-col gap-3">
+            <a href="#" class="text-stone-500 hover:text-stone-300 transition-colors text-sm">Instagram</a>
+            <a href="#" class="text-stone-500 hover:text-stone-300 transition-colors text-sm">YouTube</a>
+            <a href="#" class="text-stone-500 hover:text-stone-300 transition-colors text-sm">500px</a>
+            <a href="mailto:hello@wanderlens.com" class="text-stone-500 hover:text-stone-300 transition-colors text-sm">hello@wanderlens.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-16 pt-8 border-t border-stone-800/50 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p class="text-stone-600 text-xs">&copy; 2026 Wanderlens. All rights reserved.</p>
+        <p class="text-stone-700 text-xs">Built with passion & wanderlust</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox-overlay" id="lightbox">
+    <button class="absolute top-6 right-6 text-stone-400 hover:text-white text-3xl z-10 transition-colors" id="lightboxClose">&times;</button>
+    <button class="absolute left-6 top-1/2 -translate-y-1/2 text-stone-400 hover:text-white text-4xl z-10 transition-colors" id="lightboxPrev">&#8249;</button>
+    <button class="absolute right-6 top-1/2 -translate-y-1/2 text-stone-400 hover:text-white text-4xl z-10 transition-colors" id="lightboxNext">&#8250;</button>
+    <img src="" alt="" id="lightboxImg" />
+    <div class="lightbox-exif">
+      <div>
+        <div class="text-stone-100 text-sm font-medium" id="lightboxCaption"></div>
+        <div class="text-stone-500 text-xs mt-1" id="lightboxLocation"></div>
+      </div>
+      <div class="text-stone-500 text-xs" id="lightboxCounter"></div>
+    </div>
+  </div>
+
+  <script>
+    // =============================================
+    // LENIS SMOOTH SCROLL
+    // =============================================
+    import Lenis from '@studio-freight/lenis';
+
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      smoothWheel: true,
+    });
+
+    function raf(time: number) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // =============================================
+    // GSAP + SCROLLTRIGGER
+    // =============================================
+    import { gsap } from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Connect Lenis to ScrollTrigger
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time: number) => { lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+
+    // GSAP reveal animations
+    gsap.utils.toArray('.reveal').forEach((el: any) => {
+      gsap.fromTo(el,
+        { opacity: 0, y: 50 },
+        {
+          opacity: 1, y: 0,
+          duration: 1,
+          ease: 'expo.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 85%',
+            once: true,
+          }
+        }
+      );
+    });
+
+    gsap.utils.toArray('.reveal-scale').forEach((el: any) => {
+      gsap.fromTo(el,
+        { opacity: 0, scale: 0.92 },
+        {
+          opacity: 1, scale: 1,
+          duration: 0.8,
+          ease: 'expo.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 85%',
+            once: true,
+          }
+        }
+      );
+    });
+
+    // Stagger children with GSAP
+    gsap.utils.toArray('.stagger').forEach((container: any) => {
+      const children = container.children;
+      gsap.fromTo(children,
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1, y: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: 'expo.out',
+          scrollTrigger: {
+            trigger: container,
+            start: 'top 85%',
+            once: true,
+          }
+        }
+      );
+    });
+
+    // Parallax with GSAP
+    gsap.utils.toArray('.parallax').forEach((el: any) => {
+      const speed = parseFloat(el.dataset.speed || '0.5');
+      gsap.to(el, {
+        yPercent: speed * 30,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: el.parentElement,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        }
+      });
+    });
+
+    // Image clip-path reveals
+    gsap.utils.toArray('.clip-reveal').forEach((el: any) => {
+      gsap.fromTo(el,
+        { clipPath: 'inset(10% 10% 10% 10%)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          duration: 1.2,
+          ease: 'expo.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 80%',
+            once: true,
+          }
+        }
+      );
+    });
+
+    // =============================================
+    // LOADER with percentage
+    // =============================================
+    const loaderEl = document.getElementById('loader');
+    const loaderPercent = document.getElementById('loaderPercent');
+    let progress = 0;
+    const loaderInterval = setInterval(() => {
+      progress += Math.random() * 15;
+      if (progress > 100) progress = 100;
+      if (loaderPercent) loaderPercent.textContent = Math.round(progress) + '%';
+      if (progress >= 100) clearInterval(loaderInterval);
+    }, 100);
+
+    window.addEventListener('load', () => {
+      progress = 100;
+      if (loaderPercent) loaderPercent.textContent = '100%';
+      setTimeout(() => {
+        loaderEl?.classList.add('loaded');
+      }, 400);
+    });
+
+    // =============================================
+    // CUSTOM CURSOR
+    // =============================================
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorRing = document.getElementById('cursorRing');
+    const cursorViewText = document.getElementById('cursorViewText');
+    const cursorGlow = document.getElementById('cursorGlow');
+    let mouseX = 0, mouseY = 0;
+    let dotX = 0, dotY = 0;
+    let ringX = 0, ringY = 0;
+
+    if (cursorDot && cursorRing) {
+      // Hide default cursor on desktop
+      document.documentElement.style.cursor = 'none';
+      document.querySelectorAll('a, button, input, textarea, select, [data-lightbox]').forEach(el => {
+        (el as HTMLElement).style.cursor = 'none';
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      // Smooth cursor follow with GSAP ticker
+      gsap.ticker.add(() => {
+        dotX += (mouseX - dotX) * 0.15;
+        dotY += (mouseY - dotY) * 0.15;
+        ringX += (mouseX - ringX) * 0.08;
+        ringY += (mouseY - ringY) * 0.08;
+
+        cursorDot.style.left = dotX + 'px';
+        cursorDot.style.top = dotY + 'px';
+        cursorRing.style.left = ringX + 'px';
+        cursorRing.style.top = ringY + 'px';
+        if (cursorViewText) {
+          cursorViewText.style.left = dotX + 'px';
+          cursorViewText.style.top = dotY + 'px';
+        }
+        if (cursorGlow) {
+          cursorGlow.style.left = mouseX + 'px';
+          cursorGlow.style.top = mouseY + 'px';
+        }
+      });
+
+      // Cursor hover states
+      document.querySelectorAll('[data-lightbox], .img-zoom, .photo-item, .bento-item').forEach(el => {
+        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover-img'));
+        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover-img'));
+      });
+
+      document.querySelectorAll('a, button').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          if (!document.body.classList.contains('cursor-hover-img')) {
+            document.body.classList.add('cursor-hover-link');
+          }
+        });
+        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover-link'));
+      });
+    }
+
+    // =============================================
+    // NAVBAR
+    // =============================================
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      // Glass on scroll
+      if (scrollY > 80) {
+        navbar?.classList.add('glass');
+      } else {
+        navbar?.classList.remove('glass');
+      }
+      // Hide on scroll down, show on scroll up
+      if (scrollY > lastScroll && scrollY > 200) {
+        navbar?.style.setProperty('transform', 'translateY(-100%)');
+      } else {
+        navbar?.style.setProperty('transform', 'translateY(0)');
+      }
+      lastScroll = scrollY;
+    });
+
+    // Scroll progress (JS fallback for browsers without animation-timeline)
+    const scrollProgress = document.getElementById('scrollProgress');
+    if (scrollProgress && !CSS.supports('animation-timeline', 'scroll()')) {
+      window.addEventListener('scroll', () => {
+        const scrollTop = document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progress = scrollTop / scrollHeight;
+        scrollProgress.style.transform = `scaleX(${progress})`;
+      });
+    }
+
+    // =============================================
+    // MOBILE MENU
+    // =============================================
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuLine1 = document.getElementById('menuLine1');
+    const menuLine2 = document.getElementById('menuLine2');
+    const menuLine3 = document.getElementById('menuLine3');
+    let menuOpen = false;
+
+    menuBtn?.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      if (menuOpen) {
+        mobileMenu?.classList.remove('opacity-0', 'pointer-events-none');
+        mobileMenu?.classList.add('opacity-100');
+        menuLine1?.classList.add('rotate-45', 'translate-y-[4px]');
+        menuLine2?.classList.add('opacity-0');
+        menuLine3?.classList.add('-rotate-45', '-translate-y-[4px]', 'w-6');
+        lenis.stop();
+      } else {
+        mobileMenu?.classList.add('opacity-0', 'pointer-events-none');
+        mobileMenu?.classList.remove('opacity-100');
+        menuLine1?.classList.remove('rotate-45', 'translate-y-[4px]');
+        menuLine2?.classList.remove('opacity-0');
+        menuLine3?.classList.remove('-rotate-45', '-translate-y-[4px]', 'w-6');
+        lenis.start();
+      }
+    });
+
+    // =============================================
+    // LIGHTBOX
+    // =============================================
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg') as HTMLImageElement;
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxLocation = document.getElementById('lightboxLocation');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+    let currentLightboxIndex = 0;
+    let lightboxImages: { src: string; alt: string; location?: string }[] = [];
+
+    document.querySelectorAll('[data-lightbox]').forEach((el, index) => {
+      const img = el.querySelector('img');
+      if (img) {
+        lightboxImages.push({
+          src: img.src,
+          alt: img.alt,
+          location: (el as HTMLElement).dataset.location || ''
+        });
+        el.addEventListener('click', () => {
+          currentLightboxIndex = index;
+          showLightbox();
+        });
+      }
+    });
+
+    function showLightbox() {
+      if (!lightboxImg || !lightbox || !lightboxCaption) return;
+      const item = lightboxImages[currentLightboxIndex];
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.alt;
+      lightboxCaption.textContent = item.alt;
+      if (lightboxLocation) lightboxLocation.textContent = item.location || '';
+      if (lightboxCounter) lightboxCounter.textContent = `${currentLightboxIndex + 1} / ${lightboxImages.length}`;
+      lightbox.classList.add('active');
+      lenis.stop();
+    }
+
+    function closeLightbox() {
+      lightbox?.classList.remove('active');
+      lenis.start();
+    }
+
+    lightboxClose?.addEventListener('click', closeLightbox);
+    lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    lightboxPrev?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentLightboxIndex = (currentLightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+      showLightbox();
+    });
+    lightboxNext?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentLightboxIndex = (currentLightboxIndex + 1) % lightboxImages.length;
+      showLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox?.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') { currentLightboxIndex = (currentLightboxIndex - 1 + lightboxImages.length) % lightboxImages.length; showLightbox(); }
+      if (e.key === 'ArrowRight') { currentLightboxIndex = (currentLightboxIndex + 1) % lightboxImages.length; showLightbox(); }
+    });
+
+    // Lightbox touch/swipe
+    let touchStartX = 0;
+    lightbox?.addEventListener('touchstart', (e) => { touchStartX = (e as TouchEvent).touches[0].clientX; });
+    lightbox?.addEventListener('touchend', (e) => {
+      const diff = touchStartX - (e as TouchEvent).changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) { currentLightboxIndex = (currentLightboxIndex + 1) % lightboxImages.length; }
+        else { currentLightboxIndex = (currentLightboxIndex - 1 + lightboxImages.length) % lightboxImages.length; }
+        showLightbox();
+      }
+    });
+
+    // =============================================
+    // MAGNETIC BUTTONS
+    // =============================================
+    document.querySelectorAll('.magnetic').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = (btn as HTMLElement).getBoundingClientRect();
+        const x = (e as MouseEvent).clientX - rect.left - rect.width / 2;
+        const y = (e as MouseEvent).clientY - rect.top - rect.height / 2;
+        gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.4, ease: 'expo.out' });
+      });
+      btn.addEventListener('mouseleave', () => {
+        gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'expo.out' });
+      });
+    });
+
+    // =============================================
+    // BLUR-UP IMAGE LOADING
+    // =============================================
+    document.querySelectorAll('.blur-up').forEach(container => {
+      const fullImg = container.querySelector('img.full') as HTMLImageElement;
+      const placeholder = container.querySelector('.placeholder') as HTMLImageElement;
+      if (fullImg && placeholder) {
+        if (fullImg.complete) {
+          placeholder.classList.add('loaded');
+        } else {
+          fullImg.addEventListener('load', () => {
+            placeholder.classList.add('loaded');
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>

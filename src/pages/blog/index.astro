@@ -1,0 +1,153 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const featuredPost = {
+  title: 'Chasing the Northern Lights in Iceland',
+  slug: 'chasing-northern-lights-iceland',
+  excerpt: 'Three weeks spent in the Icelandic highlands, waiting for the aurora to paint the sky. From frozen waterfalls to volcanic black sand beaches, this is the story of patience, wonder, and the raw power of nature.',
+  date: 'February 28, 2026',
+  readTime: '8 min read',
+  category: 'Adventure',
+  image: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200&q=80',
+};
+
+const posts = [
+  {
+    title: 'The Hidden Temples of Kyoto',
+    slug: 'hidden-temples-kyoto',
+    excerpt: 'Beyond the tourist trails, discovering sacred spaces untouched by time.',
+    date: 'January 15, 2026',
+    readTime: '6 min read',
+    category: 'Culture',
+    image: 'https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?w=600&q=80',
+  },
+  {
+    title: 'Sunrise Over the Atlas Mountains',
+    slug: 'sunrise-atlas-mountains',
+    excerpt: 'A 4AM trek through darkness, rewarded by the most breathtaking dawn.',
+    date: 'December 3, 2025',
+    readTime: '5 min read',
+    category: 'Landscape',
+    image: 'https://images.unsplash.com/photo-1489493887464-892be6d1daae?w=600&q=80',
+  },
+  {
+    title: 'Street Photography in Tokyo After Dark',
+    slug: 'tokyo-after-dark',
+    excerpt: 'Neon reflections, quiet alleys, and the electric pulse of Shinjuku at midnight.',
+    date: 'November 18, 2025',
+    readTime: '7 min read',
+    category: 'Street',
+    image: 'https://images.unsplash.com/photo-1551524559-8af4e6624178?w=600&q=80',
+  },
+  {
+    title: 'The Silence of Patagonia',
+    slug: 'silence-of-patagonia',
+    excerpt: 'In a land of wind and ice, finding stillness in the most dramatic landscape on Earth.',
+    date: 'October 22, 2025',
+    readTime: '9 min read',
+    category: 'Adventure',
+    image: 'https://images.unsplash.com/photo-1531794999-4d7e1a1b5e27?w=600&q=80',
+  },
+  {
+    title: 'Morocco: A Palette of Emotions',
+    slug: 'morocco-palette-emotions',
+    excerpt: 'From blue cities to golden deserts, Morocco is a feast for the senses.',
+    date: 'September 9, 2025',
+    readTime: '6 min read',
+    category: 'Culture',
+    image: 'https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=600&q=80',
+  },
+  {
+    title: 'Gear Guide: My 2026 Travel Kit',
+    slug: 'gear-guide-2026',
+    excerpt: 'The cameras, lenses, and accessories I never leave home without.',
+    date: 'August 15, 2025',
+    readTime: '10 min read',
+    category: 'Gear',
+    image: 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=600&q=80',
+  },
+];
+
+const categories = ['All', 'Adventure', 'Culture', 'Landscape', 'Street', 'Gear'];
+---
+
+<Layout title="Journal — Wanderlens">
+  <!-- Hero -->
+  <section class="pt-32 pb-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="max-w-2xl reveal">
+        <p class="text-amber-400 text-sm tracking-[0.3em] uppercase mb-4">Journal</p>
+        <h1 class="font-display text-5xl lg:text-6xl text-stone-100 mb-6">Stories & Insights</h1>
+        <p class="text-stone-400 text-lg">Dispatches from the road — travel stories, photography tips, and behind-the-scenes of life on the move.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category pills -->
+  <section class="py-6">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex gap-2 overflow-x-auto pb-2">
+        {categories.map((cat, i) => (
+          <button class={`px-5 py-2 rounded-full text-sm tracking-wider uppercase transition-all duration-300 whitespace-nowrap ${i === 0 ? 'bg-amber-400 text-stone-950' : 'border border-stone-700 text-stone-400 hover:border-stone-500'}`}>
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured post -->
+  <section class="py-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <a href={`/blog/${featuredPost.slug}`} class="group block reveal">
+        <div class="relative rounded-2xl overflow-hidden aspect-[21/9] img-zoom">
+          <img src={featuredPost.image} alt={featuredPost.title} class="w-full h-full object-cover" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/40 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-8 lg:p-12">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="px-3 py-1 bg-amber-400 text-stone-950 rounded-full text-xs tracking-wider uppercase font-medium">Featured</span>
+              <span class="text-stone-400 text-sm">{featuredPost.category}</span>
+              <span class="text-stone-600">·</span>
+              <span class="text-stone-400 text-sm">{featuredPost.readTime}</span>
+            </div>
+            <h2 class="font-display text-3xl lg:text-4xl text-stone-100 mb-3 group-hover:text-amber-400 transition-colors duration-300 max-w-2xl">{featuredPost.title}</h2>
+            <p class="text-stone-400 max-w-xl hidden sm:block">{featuredPost.excerpt}</p>
+            <span class="text-stone-500 text-sm mt-4 block">{featuredPost.date}</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Post grid -->
+  <section class="py-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 stagger">
+        {posts.map(post => (
+          <a href={`/blog/${post.slug}`} class="group">
+            <div class="aspect-[16/10] rounded-xl overflow-hidden mb-5 img-zoom">
+              <img src={post.image} alt={post.title} class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-amber-400 text-xs tracking-widest uppercase">{post.category}</span>
+              <span class="text-stone-700">·</span>
+              <span class="text-stone-500 text-xs">{post.readTime}</span>
+            </div>
+            <h3 class="font-display text-xl text-stone-100 mb-3 group-hover:text-amber-400 transition-colors duration-300">{post.title}</h3>
+            <p class="text-stone-500 text-sm leading-relaxed mb-3">{post.excerpt}</p>
+            <span class="text-stone-600 text-xs">{post.date}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pagination -->
+  <section class="pb-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 flex justify-center gap-2">
+      <span class="w-10 h-10 rounded-full bg-amber-400 text-stone-950 flex items-center justify-center text-sm font-medium">1</span>
+      <a href="#" class="w-10 h-10 rounded-full border border-stone-700 text-stone-400 flex items-center justify-center text-sm hover:border-stone-500 transition-colors">2</a>
+      <a href="#" class="w-10 h-10 rounded-full border border-stone-700 text-stone-400 flex items-center justify-center text-sm hover:border-stone-500 transition-colors">3</a>
+    </div>
+  </section>
+</Layout>
